@@ -1,0 +1,36 @@
+{
+  "type": "page",
+  "title": "Autoclave",
+  "version": "1.0.0",
+  "state": { "initial": { "a": { "status": "waiting for the controller", "locked": false, "chamber": "", "log": [], "source": "" } } },
+  "onInit": { "type": "resource", "action": "subscribe", "uri": "clinic://autoclave", "binding": "a" },
+  "content": {
+    "type": "center",
+    "child": {
+      "type": "linear", "direction": "vertical", "alignment": "center", "spacing": 12,
+      "children": [
+        { "type": "text", "text": "ELM STREET DENTAL · STEAM AUTOCLAVE",
+          "style": { "fontSize": 13, "color": "#64748b", "letterSpacing": 2.0 } },
+        { "type": "text", "text": "{{a.status}}",
+          "style": { "fontSize": 30, "fontWeight": "bold", "color": "{{a.locked ? theme.color.error : theme.color.primary}}" } },
+        { "type": "text", "text": "{{a.chamber}}", "style": { "fontSize": 18, "color": "#475569" } },
+        { "type": "linear", "direction": "horizontal", "spacing": 10, "children": [
+          { "type": "button", "label": "Run cycle",
+            "onTap": { "type": "tool", "tool": "ac.cycle", "params": {} } },
+          { "type": "button", "label": "Vent",
+            "onTap": { "type": "tool", "tool": "ac.vent", "params": {} } },
+          { "type": "button", "label": "Open door",
+            "onTap": { "type": "tool", "tool": "ac.open", "params": {} } },
+          { "type": "button", "label": "Close door",
+            "onTap": { "type": "tool", "tool": "ac.close", "params": {} } }
+        ] },
+        { "type": "box", "width": 620,
+          "child": { "type": "list", "items": "{{a.log}}", "shrinkWrap": true, "spacing": 4,
+            "itemTemplate": { "type": "text", "text": "{{item.line}}", "style": { "fontSize": 14, "color": "#475569" } } } },
+        { "type": "text", "text": "The controller unlocks the door only at 0.0 bar and below 80 °C",
+          "style": { "fontSize": 13, "color": "#64748b" } },
+        { "type": "text", "text": "{{a.source}}", "style": { "fontSize": 13, "color": "#64748b" } }
+      ]
+    }
+  }
+}

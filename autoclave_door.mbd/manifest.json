@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "manifest": {
+    "id": "com.makemind.sample.autoclave_door",
+    "name": "Autoclave Door",
+    "version": "1.0.1",
+    "schemaVersion": "1.0.0",
+    "type": "application",
+    "entryPoint": "ui.app",
+    "description": "The autoclave controller itself keeps the door locked until the chamber is at 0.0 bar and below 80 °C; an open request is refused naming the pressure and temperature.",
+    "provider": "MakeMind",
+    "license": "MIT",
+    "category": "business",
+    "tags": [
+      "sample"
+    ],
+    "publisher": {
+      "name": "makemind.dev",
+      "email": "dev@makemind.dev"
+    }
+  },
+  "compatibility": { "minRuntimeVersion": "0.1.0" }
+}

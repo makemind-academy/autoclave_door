@@ -1,0 +1,9 @@
+{
+  "type": "application",
+  "title": "Autoclave Door",
+  "version": "1.0.0",
+  "initialRoute": "/",
+  "routes": {
+    "/": "ui://pages/chamber"
+  }
+}

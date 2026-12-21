@@ -1,0 +1,13 @@
+name: autoclave_server
+description: "The autoclave controller itself keeps the door locked until the chamber is at 0.0 bar and below 80 \u00b0C; an open request is refused naming the pressure and temperature."
+version: 1.0.0
+publish_to: 'none'
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  mcp_server: ^3.0.0
+
+dev_dependencies:
+  lints: ^3.0.0
